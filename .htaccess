@@ -1,0 +1,50 @@
+Options +FollowSymlinks
+RewriteEngine On
+RewriteBase /Journal/
+
+# Redirect physical BackOffice access to admin login
+RewriteRule ^BackOffice/?$ admin/login.html [R=302,L]
+RewriteRule ^BackOffice/index\.php$ admin/login.html [R=302,L]
+
+# Ignore existing files/folders
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Root
+RewriteRule ^$ FrontOffice/index.php [L]
+
+# FrontOffice pretty URLs
+RewriteRule ^front/?$ FrontOffice/controller/FrontController.php?action=list [QSA,L]
+RewriteRule ^front/?(?:.*/)?(?:.*)-([_a-z0-9]*)-([_a-z0-9]*)\.html$ FrontOffice/controller/FrontController.php?action=detail&id=$1&idcat=$2 [QSA,L,NC]
+RewriteRule ^front/page/([0-9]+)/?$ FrontOffice/controller/FrontController.php?action=list&page=$1 [QSA,L]
+RewriteRule ^front/detail/([0-9]+)/?$ FrontOffice/controller/FrontController.php?action=detail&id=$1 [QSA,L]
+
+# BackOffice pretty URLs
+RewriteRule ^admin/?$ BackOffice/controller/AuthController.php?action=loginForm [QSA,L]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^admin/login\.html$ BackOffice/controller/AuthController.php?action=login [QSA,L,NC]
+RewriteRule ^admin/login\.html$ BackOffice/controller/AuthController.php?action=loginForm [QSA,L,NC]
+RewriteRule ^admin/logout\.html$ BackOffice/controller/AuthController.php?action=logout [QSA,L,NC]
+RewriteRule ^admin/publications/?$ BackOffice/controller/PublicationController.php?action=list [QSA,L]
+RewriteRule ^admin/publications/list\.html$ BackOffice/controller/PublicationController.php?action=list [QSA,L,NC]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^admin/publication/create/?$ BackOffice/controller/PublicationController.php?action=create [QSA,L]
+RewriteRule ^admin/publication/create/?$ BackOffice/controller/PublicationController.php?action=createForm [QSA,L]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^admin/publication/create\.html$ BackOffice/controller/PublicationController.php?action=create [QSA,L,NC]
+RewriteRule ^admin/publication/create\.html$ BackOffice/controller/PublicationController.php?action=createForm [QSA,L,NC]
+RewriteRule ^admin/publication/([0-9]+)/?$ BackOffice/controller/PublicationController.php?action=detail&id=$1 [QSA,L]
+RewriteRule ^admin/publication/([0-9]+)/detail\.html$ BackOffice/controller/PublicationController.php?action=detail&id=$1 [QSA,L,NC]
+RewriteRule ^admin/publication/([0-9]+)/edit/?$ BackOffice/controller/PublicationController.php?action=edit&id=$1 [QSA,L]
+RewriteRule ^admin/publication/([0-9]+)/edit\.html$ BackOffice/controller/PublicationController.php?action=edit&id=$1 [QSA,L,NC]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^admin/uploadImage/?$ BackOffice/controller/PublicationController.php?action=uploadImage [QSA,L]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^admin/publication/([0-9]+)/update/?$ BackOffice/controller/PublicationController.php?action=update&id=$1 [QSA,L]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^admin/publication/([0-9]+)/update\.html$ BackOffice/controller/PublicationController.php?action=update&id=$1 [QSA,L,NC]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^admin/publication/([0-9]+)/delete/?$ BackOffice/controller/PublicationController.php?action=delete&id=$1 [QSA,L]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^admin/publication/([0-9]+)/delete\.html$ BackOffice/controller/PublicationController.php?action=delete&id=$1 [QSA,L,NC]

@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: journal_web
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=db
+      - DB_NAME=journal
+      - DB_USER=root
+      - DB_PASS=rootpassword
+    depends_on:
+      - db
+    # On map le dossier d'upload pour que les images persistent apres restart
+    volumes:
+      - ./BackOffice/public/uploads:/var/www/html/Journal/BackOffice/public/uploads
+
+  db:
+    image: mysql:8.0
+    container_name: journal_db
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=journal
+    # On expose le port sur un autre port localement (3307) pour eviter les conflits avec XAMPP (3306)
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      # Execution de vos fichiers SQL au demarrage initial
+      - ./database/journal.sql:/docker-entrypoint-initdb.d/1-journal.sql
+      - ./database/donnee.sql:/docker-entrypoint-initdb.d/2-donnee.sql
+
+volumes:
+  db_data:

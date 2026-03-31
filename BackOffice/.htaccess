@@ -1,0 +1,32 @@
+Options +FollowSymlinks
+RewriteEngine On
+RewriteBase /Journal/BackOffice/
+
+# Ignore existing files/folders
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Local BackOffice routes
+RewriteRule ^$ controller/AuthController.php?action=loginForm [QSA,L]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^login\.html$ controller/AuthController.php?action=login [QSA,L,NC]
+RewriteRule ^login\.html$ controller/AuthController.php?action=loginForm [QSA,L,NC]
+RewriteRule ^logout\.html$ controller/AuthController.php?action=logout [QSA,L,NC]
+RewriteRule ^publications/list\.html$ controller/PublicationController.php?action=list [QSA,L,NC]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^publication/create\.html$ controller/PublicationController.php?action=create [QSA,L,NC]
+RewriteRule ^publication/create\.html$ controller/PublicationController.php?action=createForm [QSA,L,NC]
+RewriteRule ^publication/([0-9]+)/detail\.html$ controller/PublicationController.php?action=detail&id=$1 [QSA,L,NC]
+RewriteRule ^publication/([0-9]+)/edit\.html$ controller/PublicationController.php?action=edit&id=$1 [QSA,L,NC]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^publication/([0-9]+)/update\.html$ controller/PublicationController.php?action=update&id=$1 [QSA,L,NC]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^publication/([0-9]+)/delete\.html$ controller/PublicationController.php?action=delete&id=$1 [QSA,L,NC]
+ 
+# Prevent direct access to views: route through controllers
+RewriteRule ^view/login\.php$ controller/AuthController.php?action=loginForm [QSA,L,NC]
+RewriteRule ^view/publication_add\.php$ controller/PublicationController.php?action=createForm [QSA,L,NC]
+RewriteRule ^view/publication_list\.php$ controller/PublicationController.php?action=list [QSA,L,NC]
+RewriteRule ^view/publication_detail\.php$ controller/PublicationController.php?action=detail [QSA,L,NC]
+RewriteRule ^view/publication_edit\.php$ controller/PublicationController.php?action=edit [QSA,L,NC]

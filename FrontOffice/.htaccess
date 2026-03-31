@@ -1,0 +1,17 @@
+Options +FollowSymlinks
+RewriteEngine On
+RewriteBase /Journal/FrontOffice/
+
+RewriteRule ^essai\.html$ test.html [L]
+
+# Ignore existing files/folders
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Local FrontOffice routes
+RewriteRule ^$ controller/FrontController.php?action=list [QSA,L]
+RewriteRule ^front/?$ controller/FrontController.php?action=list [QSA,L]
+RewriteRule ^(?:.*/)?(?:.*)-([_a-z0-9]*)-([_a-z0-9]*)\.html$ controller/FrontController.php?action=detail&id=$1&idcat=$2 [QSA,L,NC]
+RewriteRule ^page/([0-9]+)/?$ controller/FrontController.php?action=list&page=$1 [QSA,L]
+RewriteRule ^detail/([0-9]+)/?$ controller/FrontController.php?action=detail&id=$1 [QSA,L]
